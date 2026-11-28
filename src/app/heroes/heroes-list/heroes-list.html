@@ -1,0 +1,112 @@
+<section class="db-section">
+  <!-- Filtros -->
+  <div class="db-filters">
+    <input
+      type="search"
+      class="form-control"
+      placeholder="Buscar personaje..."
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
+    <select class="form-select" [ngModel]="raceFilter()" (ngModelChange)="raceFilter.set($event)">
+      <option value="">Todas las razas</option>
+      @for (r of races(); track r) {
+        <option [value]="r">{{ r }}</option>
+      }
+    </select>
+    <select
+      class="form-select"
+      [ngModel]="affiliationFilter()"
+      (ngModelChange)="affiliationFilter.set($event)"
+    >
+      <option value="">Todas las afiliaciones</option>
+      @for (a of affiliations(); track a) {
+        <option [value]="a">{{ a }}</option>
+      }
+    </select>
+    <button class="btn db-btn" type="button" (click)="clearFilters()">Limpiar</button>
+  </div>
+
+  @if (loading()) {
+    <div class="db-state">
+      <div class="spinner-border text-warning" role="status"></div>
+      <p>Cargando personajes...</p>
+    </div>
+  } @else if (error()) {
+    <div class="db-state">
+      <p>No se pudieron cargar los personajes. Revisa tu conexión.</p>
+      <button class="btn db-btn" type="button" (click)="loadHeroes()">Reintentar</button>
+    </div>
+  } @else {
+    <p class="db-count">Mostrando {{ filtered().length }} de {{ heroes().length }} personajes</p>
+
+    <div class="db-grid">
+      @for (h of filtered(); track h.id) {
+        <article class="db-card" tabindex="0" (click)="openDetail(h)" (keydown.enter)="openDetail(h)">
+          <div class="db-card-img">
+            <img [src]="h.image" [alt]="h.name" loading="lazy" />
+          </div>
+          <div class="db-card-body">
+            <h3>{{ h.name }}</h3>
+            <p class="db-sub">{{ h.race }} - {{ h.gender }}</p>
+            <span class="db-label">Base KI:</span>
+            <span class="db-value">{{ h.ki }}</span>
+            <span class="db-label">Total KI:</span>
+            <span class="db-value">{{ h.maxKi }}</span>
+            <span class="db-label">Afiliación:</span>
+            <span class="db-value">{{ h.affiliation }}</span>
+          </div>
+        </article>
+      } @empty {
+        <p class="db-state">No hay personajes que coincidan con tu búsqueda.</p>
+      }
+    </div>
+  }
+</section>
+
+<!-- Detalle del personaje -->
+@if (selected(); as s) {
+  <div class="db-backdrop" (click)="closeDetail()">
+    <div class="db-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <button class="db-close" type="button" aria-label="Cerrar" (click)="closeDetail()">&times;</button>
+      <div class="db-modal-top">
+        <img [src]="s.image" [alt]="s.name" />
+        <div>
+          <h2>{{ s.name }}</h2>
+          <p class="db-sub">{{ s.race }} - {{ s.gender }} · {{ s.affiliation }}</p>
+          <p><span class="db-label">Base KI:</span> <span class="db-value">{{ s.ki }}</span></p>
+          <p><span class="db-label">Total KI:</span> <span class="db-value">{{ s.maxKi }}</span></p>
+        </div>
+      </div>
+      <p class="db-desc">{{ s.description }}</p>
+
+      @if (loadingDetail()) {
+        <p class="db-sub">Cargando detalle...</p>
+      }
+
+      @if (s.originPlanet; as planet) {
+        <h4>Planeta de origen</h4>
+        <div class="db-planet">
+          <img [src]="planet.image" [alt]="planet.name" loading="lazy" />
+          <div>
+            <strong>{{ planet.name }}</strong>
+            <span class="db-sub"> · {{ planet.isDestroyed ? 'Destruido' : 'Intacto' }}</span>
+          </div>
+        </div>
+      }
+
+      @if (s.transformations.length > 0) {
+        <h4>Transformaciones ({{ s.transformations.length }})</h4>
+        <div class="db-trans">
+          @for (t of s.transformations; track t.id) {
+            <div class="db-trans-item">
+              <img [src]="t.image" [alt]="t.name" loading="lazy" />
+              <span>{{ t.name }}</span>
+              <small>{{ t.ki }}</small>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}

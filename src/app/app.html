@@ -1,0 +1,16 @@
+@if (!online()) {
+  <div class="db-offline">Sin conexión: mostrando los datos guardados en tu dispositivo.</div>
+}
+
+<header class="db-header">
+  <h1>Dragon Ball <span>API</span></h1>
+  <p>Personajes de la serie, directo desde la Dragon Ball API</p>
+</header>
+
+<main class="container-fluid db-main">
+  <app-heroes-list></app-heroes-list>
+</main>
+
+<footer class="db-footer">
+  Datos: <a href="https://web.dragonball-api.com/" target="_blank" rel="noopener">dragonball-api.com</a>
+</footer>

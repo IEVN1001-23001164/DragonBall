@@ -1,0 +1,68 @@
+/* ===== Dragon Ball PWA - estilos globales ===== */
+:root {
+  --db-bg: #22262e;
+  --db-card: #3b3d43;
+  --db-yellow: #fbc02d;
+  --db-text: #ffffff;
+  --db-muted: #b8bcc4;
+}
+
+body {
+  margin: 0;
+  background: var(--db-bg);
+  color: var(--db-text);
+  font-family: 'Roboto', 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Cabecera */
+.db-header { text-align: center; padding: 2rem 1rem 1rem; }
+.db-header h1 { font-weight: 900; font-size: clamp(2rem, 6vw, 3.5rem); color: var(--db-yellow); text-shadow: 3px 3px 0 #c62828; margin: 0; }
+.db-header h1 span { color: #fff; }
+.db-header p { color: var(--db-muted); margin: .5rem 0 0; }
+.db-main { max-width: 1400px; padding: 0 1rem 2rem; }
+
+/* Aviso offline */
+.db-offline { background: #c62828; color: #fff; text-align: center; padding: .5rem 1rem; font-weight: 600; position: sticky; top: 0; z-index: 1100; }
+
+/* Filtros */
+.db-filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: .75rem; margin: 1rem 0; }
+@media (max-width: 768px) { .db-filters { grid-template-columns: 1fr; } }
+.db-btn { background: var(--db-yellow); color: #222; font-weight: 700; border: 0; }
+.db-btn:hover { background: #ffd54f; color: #222; }
+.db-count { color: var(--db-muted); }
+
+/* Estados */
+.db-state { text-align: center; color: var(--db-muted); padding: 3rem 1rem; grid-column: 1 / -1; }
+
+/* Cuadrícula de tarjetas */
+.db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+.db-card { background: var(--db-card); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; outline: none; }
+.db-card:hover, .db-card:focus-visible { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(0, 0, 0, .5), 0 0 0 2px var(--db-yellow); }
+.db-card-img { height: 300px; background: repeating-linear-gradient(135deg, #f2f2f2, #f2f2f2 14px, #e4e4e4 14px, #e4e4e4 28px); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.db-card-img img { height: 100%; width: 100%; object-fit: contain; object-position: bottom; }
+.db-card-body { padding: .85rem 1rem 1rem; display: flex; flex-direction: column; }
+.db-card-body h3 { font-size: 1.3rem; font-weight: 800; margin: 0; }
+.db-sub { color: var(--db-yellow); font-weight: 700; margin: .1rem 0 .6rem; }
+.db-label { font-size: .85rem; font-weight: 700; margin-top: .3rem; }
+.db-value { color: var(--db-yellow); font-weight: 700; }
+
+/* Modal de detalle */
+.db-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .75); z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.db-modal { position: relative; background: var(--db-card); border-radius: 12px; max-width: 760px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; }
+.db-close { position: absolute; top: .4rem; right: .8rem; background: none; border: 0; color: #fff; font-size: 2rem; line-height: 1; }
+.db-modal-top { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.db-modal-top img { height: 220px; max-width: 100%; object-fit: contain; background: #eee; border-radius: 8px; }
+.db-modal h2 { margin: 0; font-weight: 800; }
+.db-modal h4 { margin: 1.25rem 0 .5rem; color: var(--db-yellow); }
+.db-desc { color: #e5e7eb; margin-top: 1rem; }
+.db-planet { display: flex; align-items: center; gap: .75rem; }
+.db-planet img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.db-trans { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: .75rem; }
+.db-trans-item { background: var(--db-bg); border-radius: 8px; padding: .5rem; text-align: center; display: flex; flex-direction: column; font-size: .8rem; }
+.db-trans-item img { height: 100px; object-fit: contain; }
+.db-trans-item small { color: var(--db-yellow); }
+
+/* Pie */
+.db-footer { text-align: center; padding: 1.5rem; color: var(--db-muted); border-top: 1px solid #333; }
+.db-footer a { color: var(--db-yellow); }
